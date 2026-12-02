@@ -1,0 +1,117 @@
+[
+  {
+    "auditRecordId": "audit-1792203387736-01f8f221",
+    "timestamp": "2026-10-17T02:16:27.736Z",
+    "category": "INTRUSION",
+    "subCategory": "UNAUTHORIZED_PRIVILEGE_ACCESS",
+    "threatSeverity": "HIGH",
+    "subject": {
+      "subjectType": "ANONYMOUS_GUEST",
+      "subjectId": "guest-127_0_0_1",
+      "role": "guest",
+      "ipAddress": "127.0.0.1",
+      "userAgent": "curl/7.88.1",
+      "isAuthenticated": false
+    },
+    "object": {
+      "objectType": "VEHICLE_CATALOG",
+      "resourceUri": "/api/vehicles",
+      "classification": "RESTRICTED",
+      "requiredClearance": "ADMIN_ONLY"
+    },
+    "threatActionDescription": "Subject guest-127_0_0_1 attempted unauthorized access to admin-only resource: /api/vehicles",
+    "vulnerabilityClass": "Broken Object Level Authorization (BOLA)",
+    "countermeasureApplied": "Passive defense: Immediate HTTP 403 Forbidden termination",
+    "outcome": "BLOCKED"
+  },
+  {
+    "auditRecordId": "audit-1792203384533-6a431c3a",
+    "timestamp": "2026-10-17T02:16:24.534Z",
+    "category": "MALICIOUS_LOGIC",
+    "subCategory": "SCRIPT_INJECTION",
+    "threatSeverity": "CRITICAL",
+    "subject": {
+      "subjectType": "ANONYMOUS_GUEST",
+      "subjectId": "guest-127_0_0_1",
+      "role": "guest",
+      "ipAddress": "127.0.0.1",
+      "userAgent": "curl/7.88.1",
+      "isAuthenticated": false
+    },
+    "object": {
+      "objectType": "AI_SESSION",
+      "resourceUri": "/api/ai/chat",
+      "classification": "CONFIDENTIAL",
+      "requiredClearance": "ANY"
+    },
+    "threatActionDescription": "Active executable markup or inline script injection detected in request body",
+    "vulnerabilityClass": "Input Validation / Malicious Logic Insertion",
+    "countermeasureApplied": "Passive defense: Instant middleware termination with HTTP 403",
+    "outcome": "BLOCKED",
+    "metadata": {
+      "endpoint": "/api/ai/chat",
+      "method": "POST",
+      "detectedThreatType": "SCRIPT_INJECTION"
+    }
+  },
+  {
+    "auditRecordId": "audit-1792203377208-600025b7",
+    "timestamp": "2026-10-17T02:16:17.208Z",
+    "category": "MALICIOUS_LOGIC",
+    "subCategory": "PATH_TRAVERSAL",
+    "threatSeverity": "CRITICAL",
+    "subject": {
+      "subjectType": "ANONYMOUS_GUEST",
+      "subjectId": "guest-127_0_0_1",
+      "role": "guest",
+      "ipAddress": "127.0.0.1",
+      "userAgent": "curl/7.88.1",
+      "isAuthenticated": false
+    },
+    "object": {
+      "objectType": "VEHICLE_CATALOG",
+      "resourceUri": "/api/vehicles?path=../../etc/passwd",
+      "classification": "PUBLIC",
+      "requiredClearance": "ANY"
+    },
+    "threatActionDescription": "Directory path traversal sequence detected in request query",
+    "vulnerabilityClass": "Input Validation / Malicious Logic Insertion",
+    "countermeasureApplied": "Passive defense: Instant middleware termination with HTTP 403",
+    "outcome": "BLOCKED",
+    "metadata": {
+      "endpoint": "/api/vehicles",
+      "method": "GET",
+      "detectedThreatType": "PATH_TRAVERSAL"
+    }
+  },
+  {
+    "auditRecordId": "audit-1792203370888-d88b70b2",
+    "timestamp": "2026-10-17T02:16:10.888Z",
+    "category": "MALICIOUS_LOGIC",
+    "subCategory": "SQL_INJECTION",
+    "threatSeverity": "CRITICAL",
+    "subject": {
+      "subjectType": "ANONYMOUS_GUEST",
+      "subjectId": "guest-127_0_0_1",
+      "role": "guest",
+      "ipAddress": "127.0.0.1",
+      "userAgent": "curl/7.88.1",
+      "isAuthenticated": false
+    },
+    "object": {
+      "objectType": "VEHICLE_CATALOG",
+      "resourceUri": "/api/vehicles?id=1'%20UNION%20SELECT%20*%20FROM%20users--",
+      "classification": "PUBLIC",
+      "requiredClearance": "ANY"
+    },
+    "threatActionDescription": "SQL command injection syntax detected in request payload in request query",
+    "vulnerabilityClass": "Input Validation / Malicious Logic Insertion",
+    "countermeasureApplied": "Passive defense: Instant middleware termination with HTTP 403",
+    "outcome": "BLOCKED",
+    "metadata": {
+      "endpoint": "/api/vehicles",
+      "method": "GET",
+      "detectedThreatType": "SQL_INJECTION"
+    }
+  }
+]
