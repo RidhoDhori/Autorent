@@ -1,0 +1,70 @@
+USE autorent;
+INSERT INTO user VALUES
+('u01','u01@mail.test','User 1',NULL),('u02','u02@mail.test','User 2',NULL),('u03','u03@mail.test','User 3',NULL),('u04','u04@mail.test','User 4',NULL),('u05','u05@mail.test','User 5',NULL),('u06','u06@mail.test','User 6',NULL),('u07','u07@mail.test','User 7',NULL),('u08','u08@mail.test','User 8',NULL),('u09','u09@mail.test','User 9',NULL),('u10','u10@mail.test','User 10',NULL);
+INSERT INTO admin VALUES ('u01'),('u02'),('u03'),('u04'),('u05');
+INSERT INTO customer VALUES ('c01','u06','Customer 1','08100000001','2027-01-01',1),('c02','u07','Customer 2','08100000002','2027-02-01',1),('c03','u08','Customer 3','08100000003','2027-03-01',0),('c04','u09','Customer 4','08100000004','2027-04-01',1),('c05','u10','Customer 5','08100000005','2027-05-01',0);
+INSERT INTO vehicle VALUES
+('v01','B1001AA','Toyota','Avanza',350000,'AVAILABLE','PASSENGER',10000,'GASOLINE','Jakarta','2027-01-01','POL001','u01'),('v02','B1002AA','Honda','Civic',550000,'AVAILABLE','PASSENGER',11000,'GASOLINE','Jakarta','2027-02-01','POL002','u02'),('v03','B1003AA','Toyota','Fortuner',850000,'AVAILABLE','PASSENGER',12000,'DIESEL','Bandung','2027-03-01','POL003','u03'),('v04','B1004AA','Mitsubishi','Pajero',900000,'AVAILABLE','PASSENGER',13000,'DIESEL','Bandung','2027-04-01','POL004','u04'),('v05','B1005AA','Honda','City',500000,'AVAILABLE','PASSENGER',14000,'GASOLINE','Surabaya','2027-05-01','POL005','u05'),('v06','B2001AA','Toyota','Hilux',750000,'AVAILABLE','COMMERCIAL',15000,'DIESEL','Jakarta','2027-06-01','POL006','u01'),('v07','B2002AA','Mitsubishi','Triton',780000,'AVAILABLE','COMMERCIAL',16000,'DIESEL','Jakarta','2027-07-01','POL007','u02'),('v08','B2003AA','Isuzu','Traga',650000,'AVAILABLE','COMMERCIAL',17000,'DIESEL','Semarang','2027-08-01','POL008','u03'),('v09','B2004AA','Hino','Dutro',1200000,'AVAILABLE','COMMERCIAL',18000,'DIESEL','Semarang','2027-09-01','POL009','u04'),('v10','B2005AA','Isuzu','Elf',1100000,'AVAILABLE','COMMERCIAL',19000,'DIESEL','Surabaya','2027-10-01','POL010','u05');
+INSERT INTO passenger_vehicle VALUES ('v01',7,'AUTOMATIC'),('v02',5,'AUTOMATIC'),('v03',7,'AUTOMATIC'),('v04',7,'AUTOMATIC'),('v05',5,'MANUAL');
+INSERT INTO commercial_vehicle VALUES ('v06',1.00,0),('v07',1.20,0),('v08',1.50,0),('v09',4.00,1),('v10',3.00,1);
+INSERT INTO sedan VALUES ('v01',0.42),('v02',0.48),('v03',0.70),('v04',0.65),('v05',0.51);
+INSERT INTO suv VALUES ('v01',0,20),('v02',0,21),('v03',1,23),('v04',1,22),('v05',0,19);
+INSERT INTO pickup_truck VALUES ('v06',1.52,1.00),('v07',1.80,1.20),('v08',2.00,1.50),('v09',2.20,4.00),('v10',2.10,3.00);
+INSERT INTO medium_bus VALUES ('v06',3,'LOGISTICS'),('v07',3,'LOGISTICS'),('v08',3,'LOGISTICS'),('v09',30,'TOURISM'),('v10',25,'TOURISM');
+INSERT INTO service_log VALUES ('l01','v01','u01','2026-01-01','Oil Change',10000,15000,'Routine service',450000),('l02','v02','u02','2026-01-02','Tire Check',11000,16000,'Tire inspection',250000),('l03','v03','u03','2026-01-03','Periodic Service',12000,17000,'Periodic service',800000),('l04','v04','u04','2026-01-04','Brake Service',13000,18000,'Brake inspection',650000),('l05','v05','u05','2026-01-05','Oil Change',14000,19000,'Routine service',400000);
+INSERT INTO rental_transaction VALUES
+('t01','INV001','c01','v01','u01','2026-02-01 09:00:00','2026-02-02 09:00:00','Daily',350000,0,25000,375000,'completed','2026-01-25 10:00:00'),('t02','INV002','c02','v02','u02','2026-02-03 09:00:00','2026-02-04 09:00:00','Daily',550000,0,50000,600000,'completed','2026-01-26 10:00:00'),('t03','INV003','c03','v03','u03','2026-02-05 09:00:00','2026-02-12 09:00:00','Weekly',850000,100000,100000,5950000,'completed','2026-01-27 10:00:00'),('t04','INV004','c04','v04','u04','2026-02-13 09:00:00','2026-03-13 09:00:00','Monthly',900000,500000,200000,26700000,'active','2026-01-28 10:00:00'),('t05','INV005','c05','v05','u05','2026-02-14 09:00:00','2026-02-21 09:00:00','Weekly',500000,100000,75000,3475000,'pending','2026-01-29 10:00:00'),('t06','INV006','c01','v06','u01','2026-03-01 09:00:00','2026-03-02 09:00:00','Daily',750000,0,50000,800000,'completed','2026-02-20 10:00:00'),('t07','INV007','c02','v07','u02','2026-03-03 09:00:00','2026-03-04 09:00:00','Daily',780000,0,50000,830000,'completed','2026-02-21 10:00:00'),('t08','INV008','c03','v08','u03','2026-03-05 09:00:00','2026-03-12 09:00:00','Weekly',650000,100000,75000,4525000,'active','2026-02-22 10:00:00'),('t09','INV009','c04','v09','u04','2026-03-13 09:00:00','2026-03-14 09:00:00','Daily',1200000,0,75000,1275000,'pending','2026-02-23 10:00:00'),('t10','INV010','c05','v10','u05','2026-03-15 09:00:00','2026-03-16 09:00:00','Daily',1100000,0,75000,1175000,'pending','2026-02-24 10:00:00'),('t11','INV011','c01','v01','u01','2026-04-01 09:00:00','2026-04-08 09:00:00','Weekly',350000,50000,50000,2450000,'pending','2026-03-01 10:00:00'),('t12','INV012','c02','v02','u02','2026-04-10 09:00:00','2026-05-10 09:00:00','Monthly',550000,300000,100000,16300000,'pending','2026-03-02 10:00:00'),('t13','INV013','c03','v03','u03','2026-04-12 09:00:00','2026-04-13 09:00:00','Daily',850000,0,50000,900000,'pending','2026-03-03 10:00:00'),('t14','INV014','c04','v04','u04','2026-04-15 09:00:00','2026-04-16 09:00:00','Daily',900000,0,50000,950000,'pending','2026-03-04 10:00:00'),('t15','INV015','c05','v05','u05','2026-04-20 09:00:00','2026-04-27 09:00:00','Weekly',500000,100000,75000,3475000,'pending','2026-03-05 10:00:00');
+INSERT INTO daily_rental VALUES ('t01',50000,'2026-02-02 09:00:00'),('t02',60000,'2026-02-04 09:00:00'),('t03',70000,NULL),('t04',80000,NULL),('t05',90000,NULL);
+INSERT INTO weekly_rental VALUES ('t03'),('t05'),('t08'),('t11'),('t15');
+INSERT INTO monthly_rental VALUES ('t04'),('t12'),('t01'),('t02'),('t06');
+INSERT INTO payment VALUES ('p01','t01','TRANSFER','BCA',375000,'2026-01-25 10:05:00'),('p02','t02','CARD','MANDIRI',600000,'2026-01-26 10:05:00'),('p03','t03','TRANSFER','BNI',5950000,'2026-01-27 10:05:00'),('p04','t04','TRANSFER','BRI',26700000,'2026-01-28 10:05:00'),('p05','t05','CASH',NULL,3475000,'2026-01-29 10:05:00');
+INSERT INTO payment_receipt VALUES ('r01','p01','A001','H001'),('r02','p02','A002','H002'),('r03','p03','A003','H003'),('r04','p04','A004','H004'),('r05','p05','A005','H005');
+INSERT INTO history_record VALUES ('h01','t01','{"condition":"baik"}','Baik',375000,'2026-02-02 09:00:00'),('h02','t02','{"condition":"baik"}','Baik',600000,'2026-02-04 09:00:00'),('h03','t03','{"condition":"baik"}','Baik',5950000,'2026-02-12 09:00:00'),('h04','t04','{"condition":"sewa"}','Dalam sewa',26700000,NULL),('h05','t05','{"condition":"baik"}','Baik',3475000,'2026-02-21 09:00:00');
+INSERT INTO kyc_verification VALUES ('k01','c01','t01','verified','CERT001','2026-01-25 11:00:00'),('k02','c02','t02','verified','CERT002','2026-01-26 11:00:00'),('k03','c03','t03','verified','CERT003','2026-01-27 11:00:00'),('k04','c04','t04','pending',NULL,NULL),('k05','c05','t05','pending',NULL,NULL);
+INSERT INTO id_document_scan VALUES ('i01','k01','KTP','DOC001','Customer 1','1990-01-01','Jakarta',NULL),('i02','k02','KTP','DOC002','Customer 2','1991-02-02','Bandung',NULL),('i03','k03','SIM','DOC003','Customer 3','1992-03-03','Surabaya',NULL),('i04','k04','KTP','DOC004','Customer 4','1993-04-04','Semarang',NULL),('i05','k05','KTP','DOC005','Customer 5','1994-05-05','Yogyakarta',NULL);
+INSERT INTO face_scan VALUES ('f01','k01',NULL,0.98,1),('f02','k02',NULL,0.97,1),('f03','k03',NULL,0.96,1),('f04','k04',NULL,0.75,0),('f05','k05',NULL,0.72,0);
+INSERT INTO report VALUES ('rp01','DAILY_REVENUE','2026-02-02 18:00:00'),('rp02','DAILY_REVENUE','2026-02-03 18:00:00'),('rp03','MONTHLY_UTILIZATION','2026-03-01 18:00:00'),('rp04','MONTHLY_UTILIZATION','2026-04-01 18:00:00'),('rp05','TRANSACTION','2026-05-01 18:00:00');
+INSERT INTO daily_revenue_report VALUES ('rp01','2026-02-01',375000),('rp02','2026-02-02',600000),('rp03','2026-02-03',5950000),('rp04','2026-02-04',26700000),('rp05','2026-02-05',3475000);
+INSERT INTO monthly_utilization_report VALUES ('rp01','2026-01',0.55),('rp02','2026-02',0.62),('rp03','2026-03',0.68),('rp04','2026-04',0.71),('rp05','2026-05',0.75);
+INSERT INTO report_transaction VALUES ('rp01','t01'),('rp02','t02'),('rp03','t03'),('rp04','t04'),('rp05','t05');
+INSERT INTO notification VALUES ('n01','u06','t01','PAYMENT','Payment received','Payment received',1,'2026-01-25 10:10:00'),('n02','u07','t02','RENTAL','Rental confirmed','Rental confirmed',0,'2026-01-26 10:10:00'),('n03','u08','t03','KYC','KYC verified','KYC verified',1,'2026-01-27 11:10:00'),('n04','u09','t04','REMINDER','Rental reminder','Return date is near',0,'2026-02-10 10:00:00'),('n05','u10','t05','RENTAL','Payment pending','Complete payment',0,'2026-01-29 10:10:00');
+INSERT INTO ai_recommendation VALUES ('ar01','u06','v01',0.95,'Family capacity'),('ar02','u07','v02',0.92,'Business comfort'),('ar03','u08','v03',0.94,'Large SUV'),('ar04','u09','v06',0.91,'Project payload'),('ar05','u10','v09',0.97,'Group capacity');
+INSERT INTO ai_recommended_vehicle VALUES ('ar01','v01',0.95,'Family capacity'),('ar02','v02',0.92,'Business comfort'),('ar03','v03',0.94,'Large SUV'),('ar04','v06',0.91,'Project payload'),('ar05','v09',0.97,'Group capacity');
+INSERT INTO ai_chat_session VALUES ('s01','u06','2026-01-20 09:00:00'),('s02','u07','2026-01-21 09:00:00'),('s03','u08','2026-01-22 09:00:00'),('s04','u09','2026-01-23 09:00:00'),('s05','u10','2026-01-24 09:00:00');
+INSERT INTO ai_chat_message VALUES ('m01','s01','user','Need a family car','2026-01-20 09:01:00'),('m02','s02','assistant','I recommend a sedan','2026-01-21 09:01:00'),('m03','s03','user','Find an SUV','2026-01-22 09:01:00'),('m04','s04','assistant','Pickup is available','2026-01-23 09:01:00'),('m05','s05','user','Need a bus','2026-01-24 09:01:00');
+INSERT INTO ai_chat_suggested_vehicle VALUES ('m01','v01'),('m02','v02'),('m03','v03'),('m04','v06'),('m05','v09');
+INSERT INTO security_audit VALUES ('a01','u06','s01','AUTH','LOW','127.0.0.1','/login','NONE','Rate limit','SUCCESS','2026-01-20 09:00:00'),('a02','u07','s02','AUTH','LOW','127.0.0.2','/login','NONE','Rate limit','SUCCESS','2026-01-21 09:00:00'),('a03','u08','s03','DATA','MEDIUM','127.0.0.3','/customer','PII','Encryption','SUCCESS','2026-01-22 09:00:00'),('a04','u09','s04','API','LOW','127.0.0.4','/vehicle','NONE','Validation','SUCCESS','2026-01-23 09:00:00'),('a05',NULL,NULL,'AUTH','HIGH','127.0.0.5','/login','BRUTE_FORCE','Account lock','BLOCKED','2026-01-24 09:00:00');
+
+-- Normalisasi: tepat 5 baris pada setiap tabel tanpa menambah tabel/kolom ERD.
+SET FOREIGN_KEY_CHECKS=0;
+UPDATE customer SET userId=CASE customerId WHEN 'c01' THEN 'u01' WHEN 'c02' THEN 'u02' WHEN 'c03' THEN 'u03' WHEN 'c04' THEN 'u04' WHEN 'c05' THEN 'u05' END;
+UPDATE vehicle SET createdBy=CASE createdBy WHEN 'u06' THEN 'u01' WHEN 'u07' THEN 'u02' WHEN 'u08' THEN 'u03' WHEN 'u09' THEN 'u04' WHEN 'u10' THEN 'u05' ELSE createdBy END;
+UPDATE service_log SET recordedBy=CASE recordedBy WHEN 'u06' THEN 'u01' WHEN 'u07' THEN 'u02' WHEN 'u08' THEN 'u03' WHEN 'u09' THEN 'u04' WHEN 'u10' THEN 'u05' ELSE recordedBy END;
+UPDATE rental_transaction SET handledBy=CASE handledBy WHEN 'u06' THEN 'u01' WHEN 'u07' THEN 'u02' WHEN 'u08' THEN 'u03' WHEN 'u09' THEN 'u04' WHEN 'u10' THEN 'u05' ELSE handledBy END;
+UPDATE notification SET userId=CASE userId WHEN 'u06' THEN 'u01' WHEN 'u07' THEN 'u02' WHEN 'u08' THEN 'u03' WHEN 'u09' THEN 'u04' WHEN 'u10' THEN 'u05' ELSE userId END;
+UPDATE ai_recommendation SET userId=CASE userId WHEN 'u06' THEN 'u01' WHEN 'u07' THEN 'u02' WHEN 'u08' THEN 'u03' WHEN 'u09' THEN 'u04' WHEN 'u10' THEN 'u05' ELSE userId END;
+UPDATE ai_chat_session SET userId=CASE userId WHEN 'u06' THEN 'u01' WHEN 'u07' THEN 'u02' WHEN 'u08' THEN 'u03' WHEN 'u09' THEN 'u04' WHEN 'u10' THEN 'u05' ELSE userId END;
+UPDATE security_audit SET userId=CASE userId WHEN 'u06' THEN 'u01' WHEN 'u07' THEN 'u02' WHEN 'u08' THEN 'u03' WHEN 'u09' THEN 'u04' WHEN 'u10' THEN 'u05' ELSE userId END;
+DELETE FROM rental_transaction WHERE transactionId NOT IN ('t01','t02','t03','t04','t05');
+DELETE FROM user WHERE userId NOT IN ('u01','u02','u03','u04','u05');
+DELETE FROM weekly_rental;
+INSERT INTO weekly_rental VALUES ('t01'),('t02'),('t03'),('t04'),('t05');
+DELETE FROM monthly_rental;
+INSERT INTO monthly_rental VALUES ('t01'),('t02'),('t03'),('t04'),('t05');
+-- Lima kendaraan yang sama dapat memiliki detail subtype sesuai relasi ERD.
+SET FOREIGN_KEY_CHECKS=0;
+DELETE FROM payment_receipt WHERE processorId NOT IN ('p01','p02','p03','p04','p05');
+DELETE FROM payment WHERE processorId NOT IN ('p01','p02','p03','p04','p05');
+DELETE FROM history_record WHERE transactionId NOT IN ('t01','t02','t03','t04','t05');
+DELETE FROM notification WHERE transactionId NOT IN ('t01','t02','t03','t04','t05');
+DELETE FROM report_transaction WHERE transactionId NOT IN ('t01','t02','t03','t04','t05');
+DELETE FROM kyc_verification WHERE transactionId NOT IN ('t01','t02','t03','t04','t05') AND transactionId IS NOT NULL;
+DELETE FROM rental_transaction WHERE transactionId NOT IN ('t01','t02','t03','t04','t05');
+UPDATE commercial_vehicle SET vehicleId=CONCAT('v0',CAST(SUBSTRING(vehicleId,2)-5 AS UNSIGNED));
+UPDATE pickup_truck SET vehicleId=CONCAT('v0',CAST(SUBSTRING(vehicleId,2)-5 AS UNSIGNED));
+UPDATE medium_bus SET vehicleId=CONCAT('v0',CAST(SUBSTRING(vehicleId,2)-5 AS UNSIGNED));
+UPDATE ai_recommendation SET topVehicleId=CONCAT('v0',CAST(SUBSTRING(topVehicleId,2)-5 AS UNSIGNED)) WHERE topVehicleId IN ('v06','v07','v08','v09','v10');
+UPDATE ai_recommended_vehicle SET vehicleId=CONCAT('v0',CAST(SUBSTRING(vehicleId,2)-5 AS UNSIGNED)) WHERE vehicleId IN ('v06','v07','v08','v09','v10');
+UPDATE ai_chat_suggested_vehicle SET vehicleId=CONCAT('v0',CAST(SUBSTRING(vehicleId,2)-5 AS UNSIGNED)) WHERE vehicleId IN ('v06','v07','v08','v09','v10');
+DELETE FROM vehicle WHERE vehicleId NOT IN ('v01','v02','v03','v04','v05');
+SET FOREIGN_KEY_CHECKS=1;
