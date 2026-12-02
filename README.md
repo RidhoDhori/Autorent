@@ -1,140 +1,209 @@
-# AutoRent: Platform Rental Mobil Pintar & Manajemen Real-Time
+# AutoRent
 
-## 🚀 Quick Start (Frontend + Backend + MySQL)
+AutoRent adalah aplikasi web untuk katalog dan penyewaan kendaraan, dengan dashboard admin untuk mengelola armada, transaksi, servis, dan laporan. Aplikasi ini dibuat menggunakan React dan TypeScript, Express, MySQL, Firebase Authentication, serta fitur rekomendasi dan chat berbantuan AI.
+
+> **Status integrasi:** Alur pembayaran di aplikasi adalah simulasi, bukan integrasi payment gateway. Fitur KYC dan AI perlu diuji dengan konfigurasi layanan yang benar sebelum digunakan. Jangan gunakan data pelanggan atau identitas nyata untuk demo.
+
+## Fitur
+
+### Pelanggan
+
+- Menjelajahi armada tersedia dan menyaring berdasarkan kategori serta tarif.
+- Melihat detail kendaraan dan memilih tanggal serta paket sewa Daily, Weekly, atau Monthly.
+- Masuk melalui Google Sign-In dengan Firebase Authentication.
+- Mengisi profil dan mengikuti alur pemindaian/verifikasi identitas yang tersedia pada aplikasi.
+- Melihat pemesanan, notifikasi, dan riwayat sewa.
+- Meminta rekomendasi armada atau bertanya melalui AutoRent AI.
+- Melihat alur pembayaran simulasi, termasuk pilihan QRIS dan Virtual Account.
+
+### Admin
+
+- Mengelola armada dan status kendaraan.
+- Melihat dan memproses transaksi serta pengembalian.
+- Mengelola inventaris dan log servis.
+- Membuat laporan.
+- Melihat informasi KYC dan aktivitas keamanan yang disediakan dashboard.
+
+## Teknologi
+
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS.
+- **Backend:** Node.js, Express, TypeScript (`tsx`).
+- **Database:** MySQL 8.0.
+- **Autentikasi:** Firebase Authentication dengan Google Sign-In.
+- **AI opsional:** Google Gemini API.
+- **Container:** Docker dan Docker Compose.
+
+## Jalankan dengan Docker Compose
+
+### Prasyarat
+
+- Docker Desktop/Engine dengan Docker Compose.
+- Git untuk mengambil repository.
+
+### 1. Siapkan environment
+
+Salin `.env.example` menjadi `.env`, kemudian ubah setidaknya password database:
+
+**PowerShell:**
+
+```powershell
+Copy-Item .env.example .env
+notepad .env
+```
+
+**macOS/Linux:**
 
 ```bash
-cp .env.example .env          # isi MYSQL_ROOT_PASSWORD dan MYSQL_PASSWORD
-docker compose up -d --build  # build + jalankan semuanya
+cp .env.example .env
 ```
 
-| Layanan | Alamat | Keterangan |
-|---|---|---|
-| Aplikasi (UI + API) | http://localhost:3000 | Frontend React dan backend Express dalam satu container |
-| Adminer (GUI database) | http://localhost:8081 | System `MySQL`, Server `mysql`, user/password dari `.env` |
-| MySQL | `127.0.0.1:3306` | Untuk DBeaver/Workbench/IDE |
+Ubah nilai berikut pada `.env`:
 
-Perintah berguna: `docker compose ps` · `docker compose logs -f autorent-app` · `docker compose down` (data aman) · `docker compose down -v` (**hapus semua data**).
-
-### Cara kerja database
-- Backend memakai MySQL **jika `DB_HOST` di-set** (otomatis di docker-compose). Tanpa `DB_HOST`, data disimpan di `data/store.json` seperti sebelumnya.
-- Saat pertama jalan dengan database kosong, data dari `data/store.json` otomatis dimasukkan ke MySQL (seed).
-- Schema ada di `db/init/01-schema.sql` (32 tabel ERD v8 + `ui_cache`). Dijalankan otomatis oleh Docker, atau oleh backend bila tabel belum ada.
-- Data aplikasi dimuat ke memori saat start dan setiap perubahan ditulis ke MySQL. **Mengedit data langsung lewat Adminer saat aplikasi berjalan tidak dianjurkan** (aplikasi akan menimpanya); lihat saja, atau hentikan aplikasi dulu lalu restart setelah mengedit.
-- Mengubah schema: edit `01-schema.sql`, lalu `docker compose down -v && docker compose up -d --build` (data direset dan di-seed ulang dari `data/store.json`).
-- Jika MySQL tidak bisa dihubungi, backend berhenti dan dicoba ulang otomatis oleh Docker (tidak jatuh ke file supaya data lama tidak menimpa database).
-
-### Menjalankan tanpa Docker untuk app (development)
-```bash
-docker compose up -d mysql      # hanya database
-# di .env: aktifkan DB_HOST=127.0.0.1 dst (lihat .env.example)
-npm install --legacy-peer-deps
-npm run dev                     # http://localhost:3000
+```dotenv
+MYSQL_ROOT_PASSWORD=GANTI_DENGAN_PASSWORD_ROOT_KUAT
+MYSQL_DATABASE=autorent
+MYSQL_USER=autorent_user
+MYSQL_PASSWORD=GANTI_DENGAN_PASSWORD_USER_KUAT
+MYSQL_PORT=3306
+APP_PORT=3000
+GEMINI_API_KEY=
+ADMIN_EMAILS=admin@example.com
+TRUST_PROXY=0
 ```
 
-### Dipakai bersama teman satu kelompok
-- **Paling mudah**: tiap orang menjalankan `docker compose up -d --build` sendiri (database lokal masing-masing, schema dan seed sama).
-- **Satu server bersama**: jalankan di satu komputer, lalu teman membuka `http://IP-KOMPUTER:3000` (buka port 3000 di firewall). Untuk beda jaringan gunakan Tailscale. Port MySQL sengaja hanya terbuka ke `127.0.0.1`; jangan dibuka ke internet.
-- Login Google dari IP/domain lain: tambahkan di Firebase Console → Authentication → Settings → Authorized domains.
+- Ganti kedua password contoh dengan nilai kuat dan unik.
+- `GEMINI_API_KEY` opsional; isi hanya jika ingin mengaktifkan layanan AI langsung.
+- `ADMIN_EMAILS` berisi email admin yang diverifikasi, dipisahkan koma bila lebih dari satu.
+- Jangan commit `.env`, API key, password, atau kredensial lain.
 
----
+### 2. Periksa dan jalankan
 
-Platform rental mobil modern dengan dukungan AI Recommendation, sistem pembayaran terintegrasi, dan sinkronisasi pemesanan langsung (*real-time*) ke dashboard admin.
-
----
-
-## 🚀 Fitur Baru: Deployment Docker & Real-Time Sync ke Admin
-
-Fitur ini memungkinkan aplikasi dijalankan secara terisolasi dan mudah diakses oleh orang lain (via IP Server / Localhost) tanpa memerlukan domain kustom. Seluruh data penyewaan dari pengguna akan langsung masuk ke Dashboard Admin secara *real-time* tanpa perlu me-refresh halaman.
-
-### 🌟 Cara Kerja Sistem Real-Time:
-1. **Penyewa Memesan**: Pelanggan memilih mobil, tanggal sewa, dan menyelesaikan pesanan/pembayaran di aplikasi.
-2. **Push Event Server (SSE)**: Backend (`server.ts`) memancarkan event `NEW_BOOKING` dan `PAYMENT_RECEIVED` melalui *Server-Sent Events* (`/api/realtime/stream`).
-3. **Admin Menerima Seketika**: Layar Admin (`AdminDashboard`) mendengarkan aliran data dan secara otomatis memperbarui tabel transaksi, notifikasi, dan status ketersediaan armada.
-4. **Data Tersimpan Permanen**: Data transaksi dan armada disimpan pada persistent volume (`/app/data`) sehingga data tidak akan hilang saat container Docker di-restart.
-
----
-
-## 🐳 Panduan Menjalankan dengan Docker
-
-### 1. Prasyarat
-- Docker Engine (v20+)
-- Docker Compose (v2+)
-
-### 2. Konfigurasi Lingkungan (`.env`)
-Buat atau sesuaikan file `.env` di root direktori:
-```env
-PORT=3000
-GEMINI_API_KEY=your_gemini_api_key_here
-```
-
-### 3. Menjalankan Aplikasi (Satu Perintah)
-```bash
-docker compose up -d --build
-```
-
-### 4. Mengakses Aplikasi Tanpa Domain
-Aplikasi dapat langsung diakses oleh siapa saja di jaringan yang sama:
-- **Di komputer lokal**: `http://localhost:3000`
-- **Diakses oleh orang lain via LAN / IP Server**: `http://<IP_SERVER_ATAU_KOMPUTER_ANDA>:3000`
-  *(Contoh: `http://192.168.1.50:3000` atau `http://103.xxx.xxx.xxx:3000`)*
-
-### 5. Menghentikan Container
-```bash
-docker compose down
-```
-
----
-
-## 🗄️ Skema Database (ERD v8)
-
-Penyimpanan `data/store.json` kini berformat tabel ternormalisasi sesuai `autorent-erd-v8.mermaid`
-(`schema: "autorent-erd-v8"`, kunci `tables`): `user`, `admin`, `customer`, `kyc_verification`,
-`id_document_scan`, `face_scan`, `vehicle` + subtipe (`passenger_vehicle`, `commercial_vehicle`, `sedan`, `suv`,
-`pickup_truck`, `medium_bus`), `service_log`, `rental_transaction` + subtipe (`daily_rental`, `weekly_rental`,
-`monthly_rental`), `payment`, `payment_receipt`, `history_record`, `report` (+ `daily_revenue_report`,
-`monthly_utilization_report`, `report_transaction`), `notification`, `ai_*`, dan `security_audit`.
-
-- Rencana sewa: **Daily, Weekly, Monthly** (tidak ada lagi CorporateLease / pelanggan korporat).
-- KYC (KTP/SIM + wajah) hanya untuk `customer`; admin terdaftar di tabel `admin` (whitelist akun Google).
-- Kolom sensitif (`customer.contact`, `id_document_scan.documentNumber`) terenkripsi AES-256-GCM.
-- `uiCache` memuat data tampilan yang tidak ada di ERD (galeri foto, telemetri, metadata notifikasi).
-- File `store.json` lama (format datar) otomatis dimigrasikan saat server pertama kali dijalankan.
-- Pemetaan tabel <-> JSON API ada di `src/db/erd.ts`; bentuk respons API tidak berubah.
-
-## 🛡️ Fitur Baru: Verifikasi Identitas & Biometrik Wajah Anti-Fraud (e-KYC)
-
-Fitur ini diimplementasikan untuk mencegah penggunaan data fiktif atau pencurian identitas orang lain saat menyewa mobil. Penyewa tidak dapat lagi sekadar mengetik sembarang nomor identitas, melainkan **wajib memindai dokumen resmi (KTP atau SIM)** dan **memindai wajah langsung (selfie biometrik liveness)**.
-
-### 🌟 Alur & Cara Kerja:
-1. **Pemindaian Dokumen Resmi (e-KTP / SIM)**:
-   - Pemindaian visual melalui kamera perangkat dengan bingkai panduan kartu & deteksi OCR.
-   - Opsi unggah foto kartu atau pengujian cepat dengan sampel e-KYC demo.
-   - Pengecekan otomatis format 16-digit NIK (KTP) atau nomor SIM, nama lengkap, dan alamat.
-2. **Pemindaian Wajah & Liveness (Anti-Spoofing)**:
-   - Kamera depan dengan oval reticle menginstruksikan penyewa menghadapkan wajah dan deteksi liveness aktif.
-   - Algoritma pencocokan biometrik membandingkan wajah di selfie dengan foto pada dokumen KTP/SIM.
-   - Menghasilkan skor kecocokan biometrik (contoh: 98.4% Match).
-3. **Data Terkunci & Valid**:
-   - Data nama, nomor identitas, dan alamat terisi otomatis dari hasil scan OCR dan terkunci agar tidak dapat dipalsukan.
-   - Tombol pembayaran hanya akan terbuka jika verifikasi biometrik berhasil.
-4. **Inspeksi Admin Dashboard**:
-   - Pada tabel Transaksi di Admin Dashboard, terdapat kolom **e-KYC Biometrik**.
-   - Admin dapat mengklik tombol badge untuk menginspeksi foto KTP/SIM asli, foto selfie biometrik penyewa, skor kecocokan, dan data hasil ekstraksi secara mendalam sebelum menyetujui serah terima kendaraan.
-
----
-
-## 📁 Struktur Data Volume Docker
-- Volume path di container: `/app/data`
-- Nama volume di Docker: `autorent_data`
-- File penyimpanan: `store.json` (berisi armada, riwayat penyewaan lengkap, notifikasi, dan data profil pengguna terverifikasi e-KYC).
-
-## 🐳 Menjalankan dengan Docker
+Dari direktori repository:
 
 ```bash
-cp .env.example .env        # isi GEMINI_API_KEY (opsional)
-docker compose up -d --build
+docker compose config
+docker compose up --pull always -d --build
+docker compose ps
 ```
 
-Aplikasi tersedia di `http://<IP-server>:3000`. Data tersimpan di volume `autorent_data` (`/app/data`).
-Agar login Google berfungsi dari domain/IP lain, tambahkan domain tersebut di Firebase Console →
-Authentication → Settings → Authorized domains.
+Buka:
+
+- Aplikasi: <http://localhost:3000>
+- Endpoint katalog API: <http://localhost:3000/api/vehicles>
+- Adminer (akses lokal): <http://localhost:8081>
+
+Adminer: pilih system `MySQL`, server `mysql`, lalu masukkan username, password, dan nama database dari `.env`. Jangan publikasikan Adminer ke internet.
+
+### Perintah operasional
+
+```bash
+# Lihat status
+ docker compose ps
+
+# Lihat log aplikasi dan database
+ docker compose logs --tail 100 autorent-app
+ docker compose logs --tail 100 mysql
+
+# Restart aplikasi
+ docker compose restart autorent-app
+
+# Hentikan layanan tanpa menghapus volume data
+ docker compose down
+```
+
+> Hindari `docker compose down -v` pada instalasi dengan data yang ingin dipertahankan karena perintah tersebut menghapus volume Docker.
+
+## Database dan penyimpanan
+
+- Docker Compose menjalankan MySQL dan menyimpan datanya pada named volume `autorent_mysql_data`.
+- Data aplikasi/audit memakai named volume `autorent_data` yang dipasang pada `/app/data`.
+- Backend pada Compose terhubung ke MySQL melalui hostname internal `mysql:3306`.
+- Port MySQL pada konfigurasi Compose terikat ke loopback host, bukan untuk akses publik.
+- Skema berada pada `db/init/01-schema.sql`.
+
+> **Peringatan skema:** `db/init/01-schema.sql` memiliki perintah `DROP TABLE IF EXISTS`. Gunakan hanya untuk inisialisasi database baru/kosong. Jangan menjalankannya manual pada database berisi data, menghapus volume untuk memperbarui skema, atau menerapkan perubahan skema sebelum membuat backup dan meninjau rencana migrasi.
+
+## Firebase dan AI
+
+### Firebase Authentication
+
+Frontend membaca konfigurasi dari `firebase-applet-config.json`. Dalam salinan source yang diperiksa, nilai API key tampil sebagai `[REDACTED]`; gunakan konfigurasi Firebase milik environment Anda. Aktifkan Google Sign-In, atur authorized domains, dan verifikasi callback/login sebelum demo. Server menentukan akses admin melalui role dan email terverifikasi yang diizinkan; tinjau daftar admin bawaan di `server.ts` sebelum deployment publik.
+
+### Gemini
+
+Atur `GEMINI_API_KEY` pada `.env` jika akan menggunakan koneksi Gemini. Tanpa konfigurasi tersebut, beberapa fungsi dapat memakai fallback lokal. Perilaku AI dapat berubah dan jawaban harus diverifikasi.
+
+## Development tanpa container aplikasi
+
+Jalankan database melalui Compose, lalu jalankan server lokal:
+
+```bash
+docker compose up -d mysql
+npm ci --legacy-peer-deps
+npm run dev
+```
+
+Untuk menggunakan MySQL dari proses lokal, aktifkan dan sesuaikan `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, dan `DB_PASSWORD` pada `.env.example`/`.env`. Konfigurasi Compose otomatis mengatur koneksi container aplikasi ke MySQL.
+
+Perintah proyek lain:
+
+```bash
+npm run build
+npm run lint
+```
+
+## Demo presentasi
+
+Alur demo yang disarankan:
+
+1. Tampilkan beranda, katalog kendaraan, filter kategori, dan rentang tarif.
+2. Buka detail kendaraan dan jelaskan tarif serta spesifikasi.
+3. Coba rekomendasi AI dengan kebutuhan perjalanan sintetis.
+4. Tunjukkan pemilihan tanggal dan jenis sewa tanpa memasukkan identitas nyata.
+5. Tampilkan pilihan pembayaran sebagai simulasi, bukan transaksi sungguhan.
+6. Masuk sebagai akun admin demo untuk menunjukkan tab armada, transaksi, inventaris, dan laporan.
+
+Pastikan login Firebase dan AI sudah diuji terlebih dahulu. Gunakan akun serta data fiktif; jangan tampilkan password, API key, nomor KTP/SIM, foto identitas, atau data pribadi.
+
+## Catatan sebelum deployment publik
+
+Docker Compose pada repository ini cocok untuk development, presentasi, dan deployment satu host setelah konfigurasi ditinjau. Sebelum dibuka ke internet:
+
+- Pasang HTTPS melalui reverse proxy tepercaya.
+- Ganti semua kredensial contoh dan lindungi `.env`.
+- Tinjau email admin bawaan serta aturan otorisasi di `server.ts`.
+- Konfigurasikan Firebase untuk domain produksi dan uji login.
+- Jangan mengekspos MySQL atau Adminer ke internet.
+- Siapkan backup dan uji pemulihan data.
+- Tinjau keamanan serta retensi data identitas dan privasi pengguna.
+- Integrasikan payment gateway resmi jika akan menerima pembayaran nyata.
+- Uji alur aplikasi dan keamanan pada staging menggunakan data sintetis.
+
+## Troubleshooting singkat
+
+- **Aplikasi tidak terbuka:** periksa `docker compose ps` dan `docker compose logs --tail 100 autorent-app`.
+- **MySQL belum siap:** periksa `docker compose logs --tail 100 mysql` dan status health pada `docker compose ps`.
+- **Port sudah digunakan:** ubah `APP_PORT` atau `MYSQL_PORT` pada `.env`, lalu jalankan ulang Compose.
+- **Google Sign-In gagal:** periksa konfigurasi Firebase, metode Google Sign-In, authorized domains, dan konfigurasi OAuth.
+- **AI tidak merespons:** periksa `GEMINI_API_KEY`, koneksi jaringan, serta log aplikasi.
+
+## Struktur proyek
+
+```text
+.
+├── db/init/                 # Skrip inisialisasi skema MySQL
+├── docs/                    # Dokumentasi tambahan
+├── src/
+│   ├── components/          # Komponen UI React
+│   ├── context/             # Context aplikasi
+│   ├── lib/                 # API, autentikasi, model, dan layanan
+│   └── security/            # Sanitasi dan pemeriksaan input
+├── Dockerfile
+├── docker-compose.yml
+├── server.ts                # Express API dan server aplikasi
+└── package.json
+```
+
+## Lisensi
+
+Belum ditentukan. Tambahkan file `LICENSE` sebelum mendistribusikan repository dengan lisensi tertentu.
