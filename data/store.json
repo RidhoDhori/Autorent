@@ -1,0 +1,12 @@
+{
+  "schema": "autorent-erd-v8",
+  "tables": {
+    "user": [], "admin": [], "customer": [], "kyc_verification": [], "id_document_scan": [], "face_scan": [],
+    "vehicle": [], "passenger_vehicle": [], "commercial_vehicle": [], "sedan": [], "suv": [], "pickup_truck": [], "medium_bus": [],
+    "service_log": [], "rental_transaction": [], "daily_rental": [], "weekly_rental": [], "monthly_rental": [],
+    "payment": [], "payment_receipt": [], "history_record": [], "report": [], "daily_revenue_report": [],
+    "monthly_utilization_report": [], "report_transaction": [], "notification": [], "ai_recommendation": [],
+    "ai_recommended_vehicle": [], "ai_chat_session": [], "ai_chat_message": [], "ai_chat_suggested_vehicle": [], "security_audit": []
+  },
+  "uiCache": {}
+}

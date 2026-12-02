@@ -1,0 +1,6 @@
+{
+  "name": "AutoRent: AI Mobility & Secure Payments",
+  "description": "Platform rental mobil pintar dengan AI rekomendasi armada real-time, sistem notifikasi interaktif, dan integrasi pembayaran aman.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
