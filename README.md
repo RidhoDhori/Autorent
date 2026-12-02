@@ -98,17 +98,17 @@ Adminer: pilih system `MySQL`, server `mysql`, lalu masukkan username, password,
 
 ```bash
 # Lihat status
- docker compose ps
+docker compose ps
 
 # Lihat log aplikasi dan database
- docker compose logs --tail 100 autorent-app
- docker compose logs --tail 100 mysql
+docker compose logs --tail 100 autorent-app
+docker compose logs --tail 100 mysql
 
 # Restart aplikasi
- docker compose restart autorent-app
+docker compose restart autorent-app
 
 # Hentikan layanan tanpa menghapus volume data
- docker compose down
+docker compose down
 ```
 
 > Hindari `docker compose down -v` pada instalasi dengan data yang ingin dipertahankan karena perintah tersebut menghapus volume Docker.
